@@ -1,0 +1,648 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пищевая продукция + Алкоголь: ПОЛНЫЙ справочник (ТР ТС, СанПиН, 171-ФЗ, ЕГАИС)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #eef2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .main-header {
+            background: #1f4a5c;
+            background: linear-gradient(145deg, #0f3745, #1b5567);
+            color: white;
+            padding: 32px 38px;
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 0 15px 30px rgba(0,45,55,0.4);
+        }
+        .main-header h1 {
+            font-weight: 500;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .main-header h1 i {
+            background: #ffaa33;
+            color: #0f3745;
+            padding: 15px;
+            border-radius: 60px;
+        }
+        .main-header p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            margin-top: 12px;
+        }
+        .toolbar {
+            background: white;
+            border-radius: 70px;
+            padding: 8px 15px 8px 28px;
+            margin: -25px 30px 0 30px;
+            box-shadow: 0 15px 30px rgba(0,40,50,0.2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        .toolbar i {
+            color: #1f5c70;
+            font-size: 1.2rem;
+        }
+        .toolbar input {
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            padding: 15px 0;
+            flex: 1;
+            min-width: 240px;
+            background: transparent;
+        }
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-btn {
+            background: #e3eef3;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 22px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+            color: #103d4b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .filter-btn.active {
+            background: #1f4a5c;
+            color: white;
+            box-shadow: 0 6px 12px #1f4a5ca0;
+        }
+        .filter-btn:hover {
+            background: #c5dae4;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+            gap: 24px;
+            margin-top: 35px;
+        }
+        .law-card {
+            background: white;
+            border-radius: 34px;
+            box-shadow: 0 8px 20px rgba(0,40,45,0.05);
+            overflow: hidden;
+            transition: 0.2s;
+            border: 1px solid #bcd3dd50;
+            display: flex;
+            flex-direction: column;
+        }
+        .law-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 30px rgba(15, 75, 85, 0.15);
+        }
+        .card-header {
+            padding: 20px 22px 12px 22px;
+            background: #f9feff;
+            border-bottom: 2px solid #ffb34750;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .card-header i {
+            font-size: 2.2rem;
+            width: 50px;
+            color: #b33e1f;
+        }
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 650;
+            color: #0e3340;
+        }
+        .card-badge {
+            background: #d6e4eb;
+            padding: 4px 18px;
+            border-radius: 40px;
+            margin-left: 22px;
+            margin-right: 22px;
+            margin-top: 5px;
+            font-weight: 600;
+            color: #115165;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        .card-body {
+            padding: 22px;
+            background: white;
+            flex: 1;
+        }
+        .rule-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            color: #193e4a;
+            align-items: flex-start;
+        }
+        .rule-item i {
+            color: #cc7b1d;
+            font-size: 1.2rem;
+            min-width: 24px;
+            margin-top: 3px;
+        }
+        .fine-card {
+            background: #feeddf;
+            border-left: 6px solid #b32e0e;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-top: 22px;
+            font-weight: 500;
+            color: #712d12;
+        }
+        .fine-card i {
+            color: #b4340a;
+            margin-right: 10px;
+        }
+        hr {
+            opacity: 0.2;
+            margin: 20px 0;
+        }
+        .no-result {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 70px;
+            background: white;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            color: #2e6777;
+        }
+        .footer-note {
+            margin-top: 50px;
+            background: #c8dee9;
+            border-radius: 50px;
+            padding: 24px;
+            text-align: center;
+            color: #11333f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="main-header">
+        <h1><i class="fas fa-clipboard-list"></i> Мегасправочник: ВСЯ пищевая продукция + АЛКОГОЛЬ</h1>
+        <p>✅ Маркировка (русский язык, Честный ЗНАК), сроки, хранение, товарное соседство. Всё о молоке, мясе, рыбе, хлебе, сыре, яйцах, меде, воде, соках, БАДах, кулинарии, заморозке. И ПОЛНЫЙ РАЗДЕЛ ПО АЛКОГОЛЮ: лицензирование (ИП нельзя), ЕГАИС, ночное время, штрафы.</p>
+    </div>
+
+    <div class="toolbar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Поиск: 'алкоголь', 'лицензия', 'егаис', 'русский язык', 'сыр', 'вода'...">
+        <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-cat="all"><i class="fas fa-border-all"></i> Все</button>
+            <button class="filter-btn" data-cat="common"><i class="fas fa-scale-balanced"></i> Общие</button>
+            <button class="filter-btn" data-cat="milk"><i class="fas fa-jug"></i> Молоко/сыр</button>
+            <button class="filter-btn" data-cat="meat"><i class="fas fa-drumstick-bite"></i> Мясо/птица</button>
+            <button class="filter-btn" data-cat="fish"><i class="fas fa-fish"></i> Рыба/икра</button>
+            <button class="filter-btn" data-cat="bread"><i class="fas fa-bread-slice"></i> Хлеб/торты</button>
+            <button class="filter-btn" data-cat="eggs"><i class="fas fa-egg"></i> Яйца</button>
+            <button class="filter-btn" data-cat="honey"><i class="fas fa-jar"></i> Мед/соусы</button>
+            <button class="filter-btn" data-cat="oil"><i class="fas fa-oil-can"></i> Масло/жиры</button>
+            <button class="filter-btn" data-cat="fruits"><i class="fas fa-apple-alt"></i> Овощи/фрукты</button>
+            <button class="filter-btn" data-cat="drinks"><i class="fas fa-bottle-water"></i> Вода/соки/БАДы</button>
+            <button class="filter-btn" data-cat="alcohol"><i class="fas fa-wine-bottle"></i> АЛКОГОЛЬ</button>
+        </div>
+    </div>
+
+    <div class="card-grid" id="cardContainer"></div>
+
+    <div class="footer-note">
+        <i class="fas fa-gavel"></i> Основано на ТР ТС 021/2011, 022/2011, 033/2013, 044/2016, 023/2011, 021/2011 (БАД), СанПиН 2.3/2.4.3590-20, 171-ФЗ (алкоголь), КоАП РФ. Штрафы актуальны на 2025 год.
+    </div>
+</div>
+
+<script>
+    const lawsDB = [
+        // ========== ОБЩИЕ ТРЕБОВАНИЯ ==========
+        {
+            id: 1,
+            title: "Маркировка на русском языке (ТР ТС 022/2011)",
+            icon: "fa-language",
+            category: "common",
+            tags: ["русский язык", "перевод", "этикетка", "импорт"],
+            rules: [
+                { text: "Вся информация для потребителя (состав, свойства, наименование, дата изготовления, срок годности, условия хранения, изготовитель) должна быть на русском языке.", icon: "fa-check-circle" },
+                { text: "Импортная продукция: допускается нанесение сведений на русском языке на контрэтикетке, стикере или вкладыше, но они должны быть легко читаемы.", icon: "fa-globe" },
+                { text: "Запрещено продавать товары без перевода на русский язык, если они ввезены не для личного пользования.", icon: "fa-ban" },
+                { text: "Шрифт — не менее 8 пунктов (для этикеток на пищевые продукты).", icon: "fa-text-height" }
+            ],
+            fine: "Штраф на ИП 20 000 - 40 000 руб., на юрлицо 100 000 - 300 000 руб. (ст. 14.43 КоАП) + возможна конфискация товара.",
+            badge: "ТР ТС 022/2011 ст.4"
+        },
+        {
+            id: 2,
+            title: "Обязательная маркировка 'Честный ЗНАК'",
+            icon: "fa-qrcode",
+            category: "common",
+            tags: ["честный знак", "маркировка", "код", "data matrix", "молоко", "вода", "пиво"],
+            rules: [
+                { text: "Молочная продукция (срок годности более 40 дней) — обязательна маркировка Data Matrix.", icon: "fa-jug" },
+                { text: "Упакованная вода (минеральная, питьевая) — маркировка обязательна.", icon: "fa-bottle-water" },
+                { text: "Пиво и слабоалкогольные напитки в кегах — с 01.04.2023, в стекле/ПЭТ — с 01.10.2023 (обязательно для розницы).", icon: "fa-beer" },
+                { text: "Никакой товар без кода маркировки не может быть продан на кассе (онлайн-блокировка).", icon: "fa-cash-register" }
+            ],
+            fine: "Штраф на должностных лиц от 10 000 до 100 000 руб., на юрлицо от 50 000 до 300 000 руб. (ст. 15.12 КоАП).",
+            badge: "Честный ЗНАК"
+        },
+        {
+            id: 3,
+            title: "Товарное соседство, СанПиН",
+            icon: "fa-boxes",
+            category: "common",
+            tags: ["соседство", "сырое и готовое", "хранение"],
+            rules: [
+                { text: "Сырые продукты (мясо, рыба, яйца, овощи) и готовые к употреблению (масло, сыр, колбаса, салаты) хранятся раздельно.", icon: "fa-ban" },
+                { text: "Допускается хранение в одном холодильнике, если продукты упакованы герметично и исключен контакт.", icon: "fa-box" },
+                { text: "Продукты со специфическим запахом (рыба, специи) хранят отдельно от впитывающих запахи (масло, творог, яйца).", icon: "fa-odor" }
+            ],
+            fine: "Штраф на юрлицо до 50 000 руб. (ст. 6.3 КоАП).",
+            badge: "СанПиН 2.3/2.4.3590-20"
+        },
+        {
+            id: 4,
+            title: "Сроки годности и реализация",
+            icon: "fa-calendar-alt",
+            category: "common",
+            tags: ["срок годности", "просрочка", "реализация"],
+            rules: [
+                { text: "Запрещена реализация продукции с истекшим сроком годности.", icon: "fa-clock" },
+                { text: "Упаковка не должна нарушать целостность (вздутие, подтеки, повреждения).", icon: "fa-box-open" },
+                { text: "При вскрытии упаковки в торговом зале (нарезка, фасовка) обязательно указывать новые дату/время упаковки и срок годности (не более 12 часов для скоропорта).", icon: "fa-cut" }
+            ],
+            fine: "Штраф на ИП 20 000 - 40 000 руб., на юрлицо 100 000 - 300 000 руб. (ст. 14.43 КоАП).",
+            badge: "ТР ТС 021/2011"
+        },
+
+        // ========== МОЛОЧКА ==========
+        {
+            id: 5,
+            title: "Молоко, кефир, йогурт, творог",
+            icon: "fa-jug",
+            category: "milk",
+            tags: ["молоко", "кефир", "йогурт", "сметана", "творог"],
+            rules: [
+                { text: "Температура хранения: от +2°C до +6°C (для пастеризованного молока, кефира, йогуртов).", icon: "fa-thermometer-full" },
+                { text: "Запрещено использовать заменитель молочного жира без явного указания на лицевой стороне.", icon: "fa-exclamation-triangle" },
+                { text: "Срок реализации после вскрытия упаковки (если фасуют в магазине) — не более 12 часов при +4±2°C.", icon: "fa-hourglass-half" },
+                { text: "Творог, сметана — реализуются в течение 36 часов с момента изготовления при +4±2°C (для весовых).", icon: "fa-cheese" }
+            ],
+            fine: "За нарушение температурного режима или фальсификацию — от 100 000 до 500 000 руб. (юрлица) (ст. 14.43).",
+            badge: "ТР ТС 033/2013"
+        },
+        {
+            id: 6,
+            title: "Сыры (все виды)",
+            icon: "fa-cheese",
+            category: "milk",
+            tags: ["сыр", "плавленый", "рассольный", "плесень"],
+            rules: [
+                { text: "Твердые и полутвердые сыры хранят при температуре от 0 до +6°C, влажность 80-85%.", icon: "fa-temperature-low" },
+                { text: "Рассольные сыры (брынза, сулугуни) — в рассоле при температуре 0…+4°C.", icon: "fa-water" },
+                { text: "Сыры с плесенью хранить отдельно от других продуктов, в упаковке, исключающей распространение плесени.", icon: "fa-shield-alt" }
+            ],
+            fine: "Штраф до 300 000 руб. за нарушение условий хранения.",
+            badge: "ТР ТС 033/2013"
+        },
+
+        // ========== МЯСО ==========
+        {
+            id: 7,
+            title: "Мясо и птица (охлажденные)",
+            icon: "fa-drumstick-bite",
+            category: "meat",
+            tags: ["мясо", "курица", "говядина", "свинина"],
+            rules: [
+                { text: "Температура: охлажденное мясо от -1°C до +4°C.", icon: "fa-temperature-low" },
+                { text: "Охлажденное мясо птицы — температура от -2°C до +2°C.", icon: "fa-drumstick" },
+                { text: "Сроки: охлажденная курица не более 5 суток при 0…+2°C. Фарш — не более 12 часов при +2…+4°C.", icon: "fa-calendar-day" },
+                { text: "Запрещена повторная заморозка (наличие кристаллов льда, деформация).", icon: "fa-snowflake" }
+            ],
+            fine: "Штраф до 300 000 руб. или приостановка деятельности (ст. 14.43).",
+            badge: "ТР ТС 034/2013"
+        },
+
+        // ========== РЫБА ==========
+        {
+            id: 8,
+            title: "Рыба, икра, морепродукты",
+            icon: "fa-fish",
+            category: "fish",
+            tags: ["рыба", "икра", "креветки", "мидии"],
+            rules: [
+                { text: "Охлажденная рыба: температура от -1°C до +2°C, срок не более 48 часов.", icon: "fa-temperature-low" },
+                { text: "Замороженная рыба: не выше -18°C. Повторное замораживание запрещено.", icon: "fa-snowflake" },
+                { text: "Икра: хранить при температуре от -2°C до -4°C (зернистая) и от 0°C до +4°C (пастеризованная).", icon: "fa-caviar" },
+                { text: "Глазурь (лед) не должна превышать 5% массы нетто для рыбы.", icon: "fa-weight-hanging" }
+            ],
+            fine: "Штраф до 300 000 руб. + конфискация. За икру без маркировки (Честный ЗНАК) — от 100 000 руб.",
+            badge: "ТР ТС 044/2016"
+        },
+
+        // ========== ХЛЕБ ==========
+        {
+            id: 9,
+            title: "Хлеб и хлебобулочные изделия",
+            icon: "fa-bread-slice",
+            category: "bread",
+            tags: ["хлеб", "батон", "булка"],
+            rules: [
+                { text: "Хлеб хранят в чистых, сухих, проветриваемых помещениях. Не допускается хранение навалом на полу.", icon: "fa-people-arrows" },
+                { text: "Полки должны быть с отверстиями (вентиляция).", icon: "fa-border-all" },
+                { text: "Сроки: ржаной — 36 часов, пшеничный — 24 часа, мелкоштучные — 16 часов.", icon: "fa-hourglass-end" }
+            ],
+            fine: "Штраф 20 000 - 50 000 руб. на ИП, на юрлицо 100 000 - 300 000 руб.",
+            badge: "СанПиН"
+        },
+        {
+            id: 10,
+            title: "Торты и пирожные (с кремом)",
+            icon: "fa-cake-candles",
+            category: "bread",
+            tags: ["торт", "пирожное", "крем"],
+            rules: [
+                { text: "Температура хранения: +2…+6°C.", icon: "fa-temperature-low" },
+                { text: "Сроки: с заварным кремом — 6 часов, с творожным — 24 часа, с масляным — 36 часов.", icon: "fa-clock" },
+                { text: "Продажа весовых пирожных только в упаковке с указанием веса и даты фасовки.", icon: "fa-cube" }
+            ],
+            fine: "Штраф до 300 000 руб. или приостановка деятельности.",
+            badge: "СанПиН"
+        },
+
+        // ========== ЯЙЦА ==========
+        {
+            id: 11,
+            title: "Яйца куриные, перепелиные",
+            icon: "fa-egg",
+            category: "eggs",
+            tags: ["яйцо", "яйца", "перепелиные"],
+            rules: [
+                { text: "Температура хранения: от 0°C до +20°C (оптимально 0…+4°C). Влажность 85-88%.", icon: "fa-thermometer-half" },
+                { text: "Сроки: диетические (до 7 суток), столовые (8-25 суток).", icon: "fa-calendar-week" },
+                { text: "Запрещена продажа яиц совместно с пахучими продуктами.", icon: "fa-odor" },
+                { text: "Яйца должны быть проверены на овоскопе (отсутствие кровяных пятен, тумака).", icon: "fa-lightbulb" }
+            ],
+            fine: "Штраф до 300 000 руб.",
+            badge: "ТР ТС 051/2012"
+        },
+
+        // ========== МЕД И СОУСЫ ==========
+        {
+            id: 12,
+            title: "Мед натуральный",
+            icon: "fa-jar",
+            category: "honey",
+            tags: ["мед", "соты"],
+            rules: [
+                { text: "Хранить в сухом, прохладном месте (не выше +20°C), исключить солнечные лучи.", icon: "fa-sun" },
+                { text: "Запрещена реализация меда с признаками брожения (пена, кислый запах).", icon: "fa-flask" },
+                { text: "На этикетке обязательно: ботаническое происхождение (если указывается).", icon: "fa-tag" }
+            ],
+            fine: "За фальсификацию — до 300 000 руб.",
+            badge: "ТР ТС 021/2011"
+        },
+        {
+            id: 13,
+            title: "Майонез, кетчуп, соусы",
+            icon: "fa-wine-bottle",
+            category: "honey",
+            tags: ["майонез", "кетчуп", "соус"],
+            rules: [
+                { text: "Майонез хранят при 0°C до +18°C, после вскрытия — в холодильнике не более 14-30 суток.", icon: "fa-temperature-low" },
+                { text: "Соусы на масляной основе нельзя замораживать.", icon: "fa-snowflake" }
+            ],
+            fine: "Штраф до 200 000 руб.",
+            badge: "ТР ТС 024/2011"
+        },
+
+        // ========== МАСЛО ==========
+        {
+            id: 14,
+            title: "Масло растительное",
+            icon: "fa-oil-can",
+            category: "oil",
+            tags: ["подсолнечное", "оливковое"],
+            rules: [
+                { text: "Хранят в темном месте при +5°C до +20°C (рафинированное) и +5°C до +15°C (нерафинированное).", icon: "fa-eye-slash" },
+                { text: "Не допускается хранение на свету.", icon: "fa-sun" }
+            ],
+            fine: "За прогорклое масло — до 300 000 руб.",
+            badge: "ТР ТС 024/2011"
+        },
+
+        // ========== ФРУКТЫ/ОВОЩИ ==========
+        {
+            id: 15,
+            title: "Фрукты, овощи, зелень",
+            icon: "fa-apple-alt",
+            category: "fruits",
+            tags: ["яблоки", "бананы", "помидоры", "огурцы"],
+            rules: [
+                { text: "Температура: картофель (+4…+8°C), яблоки (0…+4°C), бананы (+12…+15°C), цитрусовые (+4…+8°C).", icon: "fa-thermometer-three-quarters" },
+                { text: "Запрещена продажа подгнивших, поврежденных плодов.", icon: "fa-skull" },
+                { text: "Зелень хранить в холодильнике, срок не более 48 часов.", icon: "fa-leaf" }
+            ],
+            fine: "Штраф до 30 000 руб. на ИП, до 100 000 руб. на юрлицо.",
+            badge: "СанПиН"
+        },
+
+        // ========== НАПИТКИ ==========
+        {
+            id: 16,
+            title: "Вода питьевая и минеральная",
+            icon: "fa-bottle-water",
+            category: "drinks",
+            tags: ["вода", "минеральная"],
+            rules: [
+                { text: "Температура: от +5°C до +20°C (негазированная), от 0°C до +20°C (газированная).", icon: "fa-thermometer-half" },
+                { text: "Не допускается хранение под прямыми солнечными лучами.", icon: "fa-sun" },
+                { text: "На этикетке обязательно: вид воды, источник, состав.", icon: "fa-tag" }
+            ],
+            fine: "За отсутствие маркировки 'Честный знак' — до 300 000 руб.",
+            badge: "ТР ТС 021/2011"
+        },
+        {
+            id: 17,
+            title: "Соки, нектары, морсы (ТР ТС 023/2011)",
+            icon: "fa-glass-water",
+            category: "drinks",
+            tags: ["сок", "нектар"],
+            rules: [
+                { text: "'Сок' — только из фруктов/овощей. 'Нектар' — с добавлением воды/сахара (доля сока 25-50%).", icon: "fa-check-double" },
+                { text: "Температура хранения не выше +25°C, после вскрытия хранить в холодильнике не более суток.", icon: "fa-temperature-high" }
+            ],
+            fine: "Штраф до 300 000 руб. за введение в заблуждение.",
+            badge: "ТР ТС 023/2011"
+        },
+        {
+            id: 18,
+            title: "БАДы (биологически активные добавки)",
+            icon: "fa-pills",
+            category: "drinks",
+            tags: ["бад", "добавки", "витамины"],
+            rules: [
+                { text: "Реализация только через специализированные отделы (не рядом с детским питанием).", icon: "fa-store" },
+                { text: "На этикетке обязательно: 'Не является лекарством', рекомендации по применению, противопоказания.", icon: "fa-exclamation-circle" },
+                { text: "Запрещена продажа БАД с истекшим сроком годности, без свидетельства о госрегистрации.", icon: "fa-ban" }
+            ],
+            fine: "Штраф до 300 000 руб. + конфискация (ст. 14.43).",
+            badge: "ТР ТС 021/2011"
+        },
+
+        // ========== АЛКОГОЛЬ ==========
+        {
+            id: 100,
+            title: "Лицензирование алкоголя (171-ФЗ)",
+            icon: "fa-wine-bottle",
+            category: "alcohol",
+            tags: ["лицензия", "ип", "организация", "крепкий алкоголь"],
+            rules: [
+                { text: "ИНДИВИДУАЛЬНЫЕ ПРЕДПРИНИМАТЕЛИ (ИП) НЕ МОГУТ продавать крепкий алкоголь (водку, коньяк, виски и т.д.). Только организации (ООО).", icon: "fa-user-slash" },
+                { text: "ИП могут продавать только пиво, пивные напитки, сидр, пуаре, медовуху.", icon: "fa-beer" },
+                { text: "Для продажи крепкого алкоголя (от 7% и выше) нужна лицензия. Госпошлина: 65 000 руб. в год.", icon: "fa-file-signature" },
+                { text: "Лицензия выдается на срок от 1 года до 5 лет. Без нее продавать нельзя.", icon: "fa-calendar-alt" }
+            ],
+            fine: "Штраф на ИП (если продает крепкий алкоголь) от 100 000 до 200 000 руб. с конфискацией; на юрлицо без лицензии — от 200 000 до 300 000 руб. с конфискацией (ст. 14.17.1 КоАП).",
+            badge: "171-ФЗ, гл.2"
+        },
+        {
+            id: 101,
+            title: "ЕГАИС (учет алкоголя)",
+            icon: "fa-database",
+            category: "alcohol",
+            tags: ["егаис", "учет", "алкоголь", "пиво"],
+            rules: [
+                { text: "Весь алкоголь (включая пиво) должен быть зафиксирован в системе ЕГАИС при закупке.", icon: "fa-check-double" },
+                { text: "Розничная продажа крепкого алкоголя фиксируется в ЕГАИС (сканирование акцизной марки на кассе).", icon: "fa-cash-register" },
+                { text: "Для пива и сидра факт розничной продажи в ЕГАИС не передается, но закупка фиксируется обязательно.", icon: "fa-beer" }
+            ],
+            fine: "Штраф на должностных лиц от 10 000 до 15 000 руб., на юрлицо от 150 000 до 200 000 руб. (ст. 14.19 КоАП).",
+            badge: "171-ФЗ, ЕГАИС"
+        },
+        {
+            id: 102,
+            title: "Запрет продажи алкоголя в ночное время",
+            icon: "fa-moon",
+            category: "alcohol",
+            tags: ["ночное время", "алкоголь", "время продажи", "23:00"],
+            rules: [
+                { text: "Запрещена розничная продажа алкоголя (включая пиво) с 23:00 до 8:00 по местному времени (регионы могут ужесточать).", icon: "fa-clock" },
+                { text: "Исключение: рестораны, кафе, бары (общепит) — могут продавать круглосуточно, но только с потреблением на месте.", icon: "fa-utensils" },
+                { text: "В некоторых регионах могут быть дополнительные запреты (например, в дни детских праздников).", icon: "fa-calendar-day" }
+            ],
+            fine: "Штраф на должностных лиц от 20 000 до 40 000 руб., на юрлицо от 100 000 до 300 000 руб. (ст. 14.16 КоАП).",
+            badge: "171-ФЗ, ст.16"
+        },
+        {
+            id: 103,
+            title: "Маркировка алкоголя (акцизные марки)",
+            icon: "fa-tag",
+            category: "alcohol",
+            tags: ["акциз", "марка", "импорт", "крепкий алкоголь"],
+            rules: [
+                { text: "Вся алкогольная продукция (кроме пива и пивных напитков) должна иметь федеральные специальные марки (для российского) или акцизные марки (для импортного).", icon: "fa-stamp" },
+                { text: "На марке должны читаться: наименование, крепость, объем, производитель, год розлива.", icon: "fa-eye" },
+                { text: "Поврежденная марка (разрыв, нечитаемый код) = нельзя продавать.", icon: "fa-ban" }
+            ],
+            fine: "Штраф на юрлицо от 200 000 до 300 000 руб. с конфискацией (ст. 15.12 КоАП).",
+            badge: "171-ФЗ, ст.12"
+        }
+    ];
+
+    // ================== РЕНДЕР ==================
+    const container = document.getElementById('cardContainer');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    let activeCategory = 'all';
+    let searchTerm = '';
+
+    function renderCards() {
+        const filtered = lawsDB.filter(card => {
+            if (activeCategory !== 'all' && card.category !== activeCategory) return false;
+            if (searchTerm.trim() !== '') {
+                const term = searchTerm.toLowerCase();
+                const titleMatch = card.title.toLowerCase().includes(term);
+                const tagMatch = card.tags.some(t => t.toLowerCase().includes(term));
+                const ruleMatch = card.rules.some(r => r.text.toLowerCase().includes(term));
+                return titleMatch || tagMatch || ruleMatch;
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="no-result"><i class="fas fa-search-minus"></i> Ничего не найдено</div>`;
+            return;
+        }
+
+        let html = '';
+        filtered.forEach(card => {
+            html += `
+                <div class="law-card">
+                    <div class="card-header">
+                        <i class="fas ${card.icon}"></i>
+                        <h2>${card.title}</h2>
+                    </div>
+                    <div class="card-badge"><i class="fas fa-bookmark"></i> ${card.badge}</div>
+                    <div class="card-body">
+                        ${card.rules.map(r => `
+                            <div class="rule-item">
+                                <i class="fas ${r.icon}"></i>
+                                <span>${r.text}</span>
+                            </div>
+                        `).join('')}
+                        <div class="fine-card">
+                            <i class="fas fa-exclamation-triangle"></i> <strong>Штрафы:</strong> ${card.fine}
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.getAttribute('data-cat');
+            renderCards();
+        });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderCards();
+    });
+
+    renderCards();
+</script>
+</body>
+</html>
